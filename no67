@@ -1,0 +1,68 @@
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+local MainFrame = Instance.new("Frame", ScreenGui)
+
+-- Tùy chỉnh Frame
+MainFrame.Size = UDim2.new(0, 240, 0, 200) -- Tăng kích thước để chứa thêm nút
+MainFrame.Position = UDim2.new(0.5, -120, 0.5, -100)
+MainFrame.BackgroundColor3 = Color3.fromRGB(28, 28, 30)
+MainFrame.BackgroundTransparency = 0.2
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+local UICorner = Instance.new("UICorner", MainFrame)
+UICorner.CornerRadius = UDim.new(0, 24) 
+
+-- Tiêu đề
+local Title = Instance.new("TextLabel", MainFrame)
+Title.Text = "DUY IOS"
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.BackgroundTransparency = 1
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 18
+
+-- Nút NoClip
+local NoclipBtn = Instance.new("TextButton", MainFrame)
+NoclipBtn.Text = "NoClip: OFF"
+NoclipBtn.Position = UDim2.new(0, 20, 0, 50)
+NoclipBtn.Size = UDim2.new(0, 200, 0, 45)
+NoclipBtn.BackgroundColor3 = Color3.fromRGB(44, 44, 46)
+NoclipBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+NoclipBtn.Font = Enum.Font.Gotham
+NoclipBtn.TextSize = 14
+Instance.new("UICorner", NoclipBtn).CornerRadius = UDim.new(0, 12)
+
+-- Nút Ẩn Menu (Mới)
+local HideBtn = Instance.new("TextButton", MainFrame)
+HideBtn.Text = "ẨN MENU"
+HideBtn.Position = UDim2.new(0, 20, 0, 110)
+HideBtn.Size = UDim2.new(0, 200, 0, 45)
+HideBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 65)
+HideBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+HideBtn.Font = Enum.Font.Gotham
+Instance.new("UICorner", HideBtn).CornerRadius = UDim.new(0, 12)
+
+-- Logic NoClip
+local NoclipEnabled = false
+NoclipBtn.MouseButton1Click:Connect(function()
+    NoclipEnabled = not NoclipEnabled
+    NoclipBtn.BackgroundColor3 = NoclipEnabled and Color3.fromRGB(48, 209, 88) or Color3.fromRGB(44, 44, 46)
+    NoclipBtn.Text = NoclipEnabled and "NoClip: ON" or "NoClip: OFF"
+end)
+
+-- Logic Ẩn Menu
+HideBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = false
+    -- Thông báo nhỏ (tùy chọn)
+    print("Menu đã ẩn, tính năng vẫn chạy ngầm!")
+end)
+
+-- Vòng lặp NoClip
+game:GetService("RunService").Stepped:Connect(function()
+    if NoclipEnabled and game.Players.LocalPlayer.Character then
+        for _, v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+            if v:IsA("BasePart") then v.CanCollide = false end
+        end
+    end
+end)
